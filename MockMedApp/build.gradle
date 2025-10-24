@@ -1,0 +1,6 @@
+// 파일 경로: C:/Users/SSAFY/AndroidStudioProjects/MockMedApp/build.gradle
+
+plugins {
+    // 이 'id'를 최상위 build.gradle 파일에 추가해야 합니다.
+    id 'com.android.application' version '8.4.1' apply false
+}

@@ -1,0 +1,19 @@
+// settings.gradle 파일에 이 내용을 통째로 붙여넣으세요.
+
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = "MockMedApp"
+include ':app'
+    
