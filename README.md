@@ -29,12 +29,18 @@ flowchart LR
 - 종료 요청 시 오디오 스트리밍을 중단하고 flush 메시지를 보낸 뒤 영상 녹화를 종료
 - 영상 녹화 완료 콜백에서 서비스 종료 처리
 
-## 최종 프로젝트
+## 팀 앱과의 연결
 
-최종 SSAIREN 팀 앱의 Kotlin 기반 분할 녹화 및 파일별 업로드 기능은 이 Java 테스트 모듈과 별도 구현입니다.
+이 저장소는 Java로 만든 테스트 앱입니다. 아래 Kotlin 코드는 SSAIREN 팀 앱에서 녹화를 분할하고 남은 파일을 전송하는 과정을 보여줍니다.
 
-- [SSAIREN 팀 저장소](https://github.com/Pong0882/SSAIREN)
-- [최종 앱 바디캠 구현 커밋](https://github.com/Pong0882/SSAIREN/commit/bb070587dc5e5ee07040aa7c37596bfa3378edf3)
-- [자동 업로드 및 로그인 통합 커밋](https://github.com/Pong0882/SSAIREN/commit/00c884935578b2ee95a2551db68149403d6e33a2)
+| 확인할 내용 | 구현 |
+| --- | --- |
+| 8분 타이머와 녹화 종료 | [VideoRecordingService](https://github.com/Pong0882/SSAIREN/blob/master/FE/ssairen_app/app/src/main/java/com/example/ssairen_app/service/VideoRecordingService.kt#L378-L401) |
+| 업로드 성공 시에만 로컬 파일 삭제 | [파일별 전송 처리](https://github.com/Pong0882/SSAIREN/blob/master/FE/ssairen_app/app/src/main/java/com/example/ssairen_app/service/VideoRecordingService.kt#L413-L455) |
+| 저장 폴더를 탐색해 남은 영상 전송 | [ApiVideoUploader](https://github.com/Pong0882/SSAIREN/blob/master/FE/ssairen_app/app/src/main/java/com/example/ssairen_app/data/ApiVideoUploader.kt#L159-L211) |
 
-Android Studio에서 `MockMedApp`을 열 수 있습니다. 실행에는 별도의 서버 환경과 기기 권한 설정이 필요합니다. 운영 환경 실행 및 성능은 보장하지 않습니다.
+[전송 실패 사례와 설계 기록](https://github.com/hinoky4693/hinoky4693/blob/main/docs/video-upload-retry.md) / [SSAIREN 팀 저장소](https://github.com/Pong0882/SSAIREN)
+
+## 실행 환경
+
+Android Studio에서 `MockMedApp`을 엽니다. 녹화와 오디오 스트리밍을 확인하려면 기기 권한과 별도 서버 설정이 필요합니다.
